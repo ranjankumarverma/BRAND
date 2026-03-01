@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India's App to Connect Students — Coming Soon 🚀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Spectral:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#fefcf7;--bg2:#fff8ec;--sur:#ffffff;--card:#fffef9;
+  --am:#f59e0b;--am2:#fbbf24;--amd:#d97706;--am-bg:rgba(245,158,11,.09);--am-bd:rgba(245,158,11,.28);
+  --sky:#0ea5e9;--sky2:#38bdf8;--sky-bg:rgba(14,165,233,.08);--sky-bd:rgba(14,165,233,.22);
+  --leaf:#22c55e;--leafd:#16a34a;--leaf-bg:rgba(34,197,94,.09);--leaf-bd:rgba(34,197,94,.22);
+  --vi:#8b5cf6;--vi-bg:rgba(139,92,246,.08);--vi-bd:rgba(139,92,246,.22);
+  --ink:#1c1917;--ink2:#292524;--mu:#78716c;--mu2:#a8a29e;
+  --ln:#e7e0d5;--ln2:#f0e8dc;
+  --fH:'Spectral',Georgia,serif;--fB:'Nunito',sans-serif;
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--am2);border-radius:99px}
+body{background:var(--bg);color:var(--ink);font-family:var(--fB);line-height:1.6;min-height:100vh;overflow-x:hidden;}
+
+/* PROGRESS */
+#pb{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--am) 0%,var(--sky) 100%);width:0%;z-index:999;transition:width .3s;border-radius:0 2px 2px 0;}
+
+/* PARTICLES */
+#pts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.pt{position:absolute;border-radius:50%;opacity:0;animation:pfloat linear infinite;}
+@keyframes pfloat{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.6}90%{opacity:.25}100%{transform:translateY(-15vh) scale(1.1);opacity:0}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 100px;position:relative;z-index:1;}
+.hero::before{content:'';position:absolute;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.11) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:breathe 5s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+
+.spill{display:inline-flex;align-items:center;gap:8px;background:var(--am-bg);border:1.5px solid var(--am-bd);color:var(--amd);padding:7px 18px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px;animation:fu .5s ease both;}
+.sdot{width:8px;height:8px;border-radius:50%;background:var(--am);animation:pdot 1.5s ease-in-out infinite;}
+@keyframes pdot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+
+h1.ht{font-family:var(--fH);font-size:clamp(32px,7vw,70px);font-weight:800;line-height:1.08;letter-spacing:-.025em;color:var(--ink);margin-bottom:10px;animation:fu .6s .06s ease both;}
+h1.ht .tl{display:block;font-size:.42em;font-style:normal;font-family:var(--fB);font-weight:800;letter-spacing:.02em;color:var(--mu);text-transform:uppercase;margin-bottom:6px;}
+h1.ht em{font-style:italic;background:linear-gradient(120deg,var(--am) 10%,var(--am2) 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.hsub{font-size:clamp(14px,2.5vw,18px);color:var(--mu);max-width:540px;margin:0 auto 10px;line-height:1.75;animation:fu .6s .12s ease both;}
+.edef{display:inline-flex;align-items:center;gap:8px;background:var(--sky-bg);border:1.5px dashed var(--sky-bd);color:var(--sky);border-radius:99px;padding:7px 20px;font-size:13px;font-weight:700;margin:10px 0 36px;animation:fu .6s .17s ease both;}
+
+.hcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;width:100%;margin:0 auto 20px;animation:fu .6s .22s ease both;}
+.hcard{background:var(--sur);border:2px solid var(--ln);border-radius:20px;padding:28px 22px;cursor:pointer;text-decoration:none;color:inherit;display:block;transition:all .28s cubic-bezier(.34,1.56,.64,1);text-align:left;position:relative;overflow:hidden;}
+.hcard::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,158,11,.05) 0%,transparent 55%);opacity:0;transition:opacity .25s;}
+.hcard:hover{border-color:var(--am);transform:translateY(-6px) scale(1.01);box-shadow:0 22px 50px rgba(245,158,11,.14);}
+.hcard:hover::after{opacity:1}
+.hcard.ex:hover{border-color:var(--vi);box-shadow:0 22px 50px rgba(139,92,246,.12);}
+.hcard.ex::after{background:linear-gradient(135deg,rgba(139,92,246,.05) 0%,transparent 55%);}
+.hico{font-size:38px;margin-bottom:12px;display:block}
+.hcard h3{font-family:var(--fB);font-size:17px;font-weight:800;color:var(--ink);margin-bottom:7px;}
+.hcard p{font-size:12.5px;color:var(--mu);line-height:1.55;}
+.hcta{display:inline-flex;align-items:center;gap:5px;margin-top:16px;color:var(--amd);font-size:13px;font-weight:800;}
+.hcard.ex .hcta{color:var(--vi)}
+.arr{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.hcard:hover .arr{transform:translateX(5px)}
+
+.hmicro{font-size:12.5px;color:var(--mu2);line-height:1.8;animation:fu .6s .28s ease both;}
+
+.notify{max-width:560px;width:100%;margin:22px auto 0;background:var(--sur);border:2px solid var(--ln);border-radius:18px;padding:22px 22px 18px;animation:fu .6s .32s ease both;}
+.notify p{font-size:13px;color:var(--mu);text-align:center;margin-bottom:12px;}
+.nrow{display:flex;gap:8px;flex-wrap:wrap;}
+.ni{flex:1;min-width:150px;padding:12px 14px;background:var(--bg2);border:1.5px solid var(--ln);border-radius:12px;font-family:var(--fB);font-size:13px;color:var(--ink);outline:none;transition:border-color .2s;}
+.ni:focus{border-color:var(--am);}
+.ni::placeholder{color:var(--mu2)}
+.nb{padding:12px 20px;background:var(--ink);color:white;border:none;border-radius:12px;font-family:var(--fB);font-weight:800;font-size:13px;cursor:pointer;transition:all .22s;white-space:nowrap;}
+.nb:hover{background:var(--amd);transform:translateY(-1px)}
+
+.trust-strip{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:16px 24px;background:var(--sur);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);position:relative;z-index:1;}
+.ti{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu);}
+.ti strong{color:var(--ink);font-weight:700;}
+
+/* FORM */
+#fs{max-width:820px;margin:0 auto;padding:72px 24px 110px;position:relative;z-index:1;}
+.fi{text-align:center;margin-bottom:48px;}
+.fipill{display:inline-block;background:var(--am-bg);border:1px solid var(--am-bd);color:var(--amd);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:99px;margin-bottom:14px;}
+.fi h2{font-family:var(--fH);font-size:clamp(26px,5vw,40px);font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:12px;}
+.fi p{color:var(--mu);font-size:15px;line-height:1.65;max-width:500px;margin:0 auto 14px;}
+.eedef{display:flex;align-items:flex-start;gap:12px;background:var(--vi-bg);border:1.5px solid var(--vi-bd);border-radius:14px;padding:16px 18px;max-width:600px;margin:0 auto;text-align:left;}
+.eeico{font-size:24px;flex-shrink:0;margin-top:1px;}
+.eedef p{font-size:13px;color:var(--ink2);line-height:1.6;}
+.eedef strong{color:var(--vi);}
+
+.rsw{display:flex;background:var(--sur);border:2px solid var(--ln);border-radius:18px;padding:6px;gap:6px;margin-bottom:44px;}
+.rb{flex:1;padding:14px 18px;border:none;background:transparent;border-radius:13px;cursor:pointer;font-family:var(--fB);font-weight:800;font-size:14px;color:var(--mu);transition:all .25s cubic-bezier(.34,1.2,.64,1);}
+.rb.on{background:var(--ink);color:white;box-shadow:0 4px 18px rgba(28,25,23,.18);transform:scale(1.01);}
+
+.sec{margin-bottom:40px;}
+.sl{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--amd);padding-bottom:12px;border-bottom:1.5px solid var(--ln);margin-bottom:22px;}
+.sn{width:22px;height:22px;border-radius:50%;background:var(--am);color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;}
+
+.field{margin-bottom:22px;}
+label{display:block;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.45;}
+label .req{color:var(--amd);margin-left:2px;}
+label .hint{display:block;font-size:12px;font-weight:400;color:var(--mu);margin-top:2px;}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;padding:12px 15px;background:var(--sur);border:1.5px solid var(--ln);border-radius:12px;font-family:var(--fB);font-size:14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s,transform .15s;appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--am);box-shadow:0 0 0 3px rgba(245,158,11,.12);transform:translateY(-1px);}
+input::placeholder,textarea::placeholder{color:var(--mu2)}
+textarea{resize:vertical;min-height:88px;line-height:1.65;}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%2378716c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:38px;cursor:pointer;}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.thc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.opts.one{grid-template-columns:1fr;}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:12px 13px;background:var(--card);border:1.5px solid var(--ln);border-radius:12px;cursor:pointer;user-select:none;transition:all .2s cubic-bezier(.34,1.3,.64,1);}
+.opt input{display:none;}
+.opt:hover{border-color:var(--am2);background:#fffbf2;transform:scale(1.01);}
+.opt.sel{border-color:var(--am);background:var(--am-bg);box-shadow:0 2px 10px rgba(245,158,11,.1);}
+.dot{width:16px;height:16px;border:2px solid var(--ln);border-radius:50%;flex-shrink:0;margin-top:2px;position:relative;transition:all .18s;}
+.dot.sq{border-radius:4px;}
+.opt.sel .dot{border-color:var(--am);background:var(--am);}
+.dot::after{content:'';position:absolute;inset:2px;background:white;border-radius:50%;transform:scale(0);transition:transform .18s cubic-bezier(.34,1.56,.64,1);}
+.dot.sq::after{border-radius:2px;}
+.opt.sel .dot::after{transform:scale(1);}
+.otx{font-size:13px;line-height:1.5;color:var(--ink);}
+.osu{font-size:11px;color:var(--mu);margin-top:2px;}
+
+/* LANGUAGE PILLS */
+.lgrid{display:flex;flex-wrap:wrap;gap:8px;}
+.ltag{display:flex;align-items:center;gap:7px;padding:9px 16px;border:1.5px solid var(--ln);border-radius:99px;background:var(--sur);font-size:13px;font-weight:700;color:var(--mu);cursor:pointer;user-select:none;transition:all .2s cubic-bezier(.34,1.3,.64,1);}
+.ltag:hover{border-color:var(--sky-bd);color:var(--sky);transform:scale(1.04);}
+.ltag.sel{border-color:var(--sky);background:var(--sky-bg);color:var(--sky);box-shadow:0 2px 10px rgba(14,165,233,.12);transform:scale(1.04);}
+.ltag input{display:none;}
+.ldot{width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;transition:all .15s;}
+.ltag.sel .ldot{background:currentColor;}
+
+.etw{display:flex;flex-wrap:wrap;gap:8px;}
+.etag{padding:8px 16px;border:1.5px solid var(--ln);border-radius:99px;background:var(--sur);font-size:12px;font-weight:800;color:var(--mu);cursor:pointer;user-select:none;transition:all .2s cubic-bezier(.34,1.3,.64,1);}
+.etag:hover{border-color:var(--am2);color:var(--amd);transform:scale(1.04);}
+.etag.sel{border-color:var(--am);background:var(--am-bg);color:var(--amd);box-shadow:0 2px 8px rgba(245,158,11,.12);}
+
+.sw{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.se{font-size:11px;color:var(--mu);min-width:58px;flex-shrink:0;}
+.se.r{text-align:right;}
+.sbs{display:flex;gap:6px;flex:1;}
+.sb{flex:1;padding:11px 4px;background:var(--sur);border:1.5px solid var(--ln);border-radius:9px;font-family:var(--fB);font-weight:800;font-size:13px;color:var(--mu);cursor:pointer;transition:all .2s cubic-bezier(.34,1.56,.64,1);}
+.sb:hover{border-color:var(--am2);color:var(--amd);}
+.sb.on{border-color:var(--am);background:var(--am);color:white;transform:scale(1.08);box-shadow:0 4px 14px rgba(245,158,11,.3);}
+
+.pcard{background:var(--card);border:1.5px solid var(--ln);border-radius:14px;padding:20px;margin-bottom:10px;}
+.ptit{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;}
+.ptag{font-size:10px;padding:2px 10px;border-radius:99px;background:var(--am-bg);color:var(--amd);font-weight:800;}
+.ptag.g{background:var(--leaf-bg);color:var(--leafd);}
+
+.bridge{background:linear-gradient(140deg,#1c1917 0%,#292524 100%);border-radius:22px;padding:42px 38px;margin:44px 0;color:white;position:relative;overflow:hidden;}
+.bg{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.18) 0%,transparent 65%);top:-120px;right:-120px;pointer-events:none;animation:breathe 6s ease-in-out infinite;}
+.btag{display:inline-block;background:rgba(245,158,11,.2);color:#fbbf24;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 14px;border-radius:99px;margin-bottom:18px;}
+.bridge h3{font-family:var(--fH);font-size:clamp(22px,4vw,34px);font-weight:800;line-height:1.2;margin-bottom:16px;}
+.bridge h3 span{background:linear-gradient(120deg,var(--am) 0%,var(--am2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.bridge p{font-size:15px;line-height:1.75;color:rgba(255,255,255,.78);margin-bottom:28px;max-width:560px;}
+.bm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.bm{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 14px;text-align:center;transition:all .25s;}
+.bm:hover{background:rgba(255,255,255,.12);transform:translateY(-3px);}
+.bmi{font-size:28px;margin-bottom:9px;}
+.bm h4{font-size:13px;font-weight:800;color:white;margin-bottom:4px;}
+.bm p{font-size:11px;color:rgba(255,255,255,.5);line-height:1.45;}
+.bnote{font-size:13px;color:rgba(255,255,255,.55);font-style:italic;}
+
+.tq{background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%);border:1.5px solid var(--leaf-bd);border-radius:18px;padding:28px;}
+.tq .sl{color:var(--leafd);border-bottom-color:rgba(34,197,94,.18);}
+.tq .sn{background:var(--leafd);}
+
+.ob{background:var(--bg2);border:1px solid var(--ln2);border-left:3px solid var(--am);border-radius:10px;padding:16px 16px 12px;margin-top:18px;}
+.ol{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--amd);margin-bottom:9px;}
+.ob textarea{background:transparent;border:none;padding:0;font-size:13.5px;color:var(--ink);min-height:72px;width:100%;font-family:var(--fB);outline:none;}
+
+.stune{background:linear-gradient(140deg,var(--ink) 0%,#292524 100%);border-radius:20px;padding:38px;text-align:center;margin-bottom:36px;color:white;position:relative;overflow:hidden;}
+.stglow{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.12) 0%,transparent 65%);bottom:-80px;right:-60px;pointer-events:none;}
+.stune h3{font-family:var(--fH);font-size:clamp(20px,4vw,28px);font-weight:800;margin-bottom:12px;position:relative;}
+.stune p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.7);max-width:440px;margin:0 auto 22px;position:relative;}
+.stchs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;position:relative;}
+.stch{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:7px 16px;font-size:12px;font-weight:700;color:white;}
+
+.qbox{background:var(--sur);border:1.5px solid var(--ln);border-radius:14px;padding:24px;}
+
+.fw{background:var(--sur);border:2px solid var(--ln);border-radius:22px;padding:36px;margin-bottom:40px;}
+
+.subbtn{display:inline-flex;align-items:center;gap:12px;padding:18px 60px;background:linear-gradient(135deg,var(--am) 0%,var(--am2) 100%);color:white;border:none;border-radius:12px;font-family:var(--fB);font-weight:800;font-size:16px;cursor:pointer;transition:all .28s cubic-bezier(.34,1.3,.64,1);box-shadow:0 8px 30px rgba(245,158,11,.32);}
+.subbtn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 16px 44px rgba(245,158,11,.42);}
+.subbtn svg{transition:transform .22s cubic-bezier(.34,1.56,.64,1);}
+.subbtn:hover svg{transform:translateX(5px)}
+.fnote{margin-top:14px;font-size:12px;color:var(--mu2);}
+
+.rpanel{display:none;}
+.rpanel.on{display:block;animation:fu .4s ease both;}
+
+.ea .sl{color:var(--vi);}
+.ea .sn{background:var(--vi);}
+.ea .opt.sel{border-color:var(--vi);background:var(--vi-bg);}
+.ea .opt.sel .dot{border-color:var(--vi);background:var(--vi);}
+.ea .etag.sel{border-color:var(--vi);background:var(--vi-bg);color:var(--vi);}
+.ea .ob{border-left-color:var(--vi);}
+.ea .ol{color:var(--vi);}
+.ea .sb.on{border-color:var(--vi);background:var(--vi);box-shadow:0 4px 14px rgba(139,92,246,.3);}
+
+.sucmsg{display:none;text-align:center;padding:72px 40px;background:var(--sur);border:2px solid var(--leaf);border-radius:24px;max-width:820px;margin:0 auto;}
+.suico{width:72px;height:72px;background:var(--leaf-bg);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.sucmsg h2{font-family:var(--fH);font-size:clamp(28px,5vw,40px);font-weight:800;color:var(--leafd);margin-bottom:14px;}
+.sucmsg p{color:var(--mu);font-size:15px;line-height:1.75;max-width:460px;margin:0 auto;}
+
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:580px){
+  .hcards,.tc,.thc,.opts,.bm-grid{grid-template-columns:1fr;}
+  .bridge{padding:28px 20px;}
+  .sw{flex-direction:column;align-items:flex-start;}
+  .sbs{width:100%;}
+  .se.r{display:none;}
+  .stchs{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<div id="pb"></div>
+<div id="pts"></div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="spill"><span class="sdot"></span>Launching Soon — App Name Reveal Coming</div>
+
+  <h1 class="ht">
+    <span class="tl">🇮🇳 India's App to Connect Students</span>
+    Get Guidance from<br><em>Real Experts</em>
+  </h1>
+
+  <p class="hsub">
+    CUET · JEE · NEET · CAT · GATE and more — confused about cut-offs, university life, admission process?
+    Talk to someone who <strong>actually studied there.</strong>
+  </p>
+
+  <div class="edef">
+    <span>✨</span>
+    <strong>"Real Expert"</strong> = A student currently studying at that university, OR an alumnus who graduated from it
+  </div>
+
+  <div class="hcards">
+    <a class="hcard" href="#fs" onclick="goF('student')">
+      <span class="hico">🎓</span>
+      <h3>I'm a Student</h3>
+      <p>Preparing for admission? Tell us your struggles and help shape the app that actually solves them.</p>
+      <span class="hcta">Share My Feedback <span class="arr">→</span></span>
+    </a>
+    <a class="hcard ex" href="#fs" onclick="goF('expert')">
+      <span class="hico">⭐</span>
+      <h3>I'm a Senior / Alumni</h3>
+      <p>Studying in or graduated from a university? Join as an expert and guide the next generation.</p>
+      <span class="hcta">Join as Expert <span class="arr">→</span></span>
+    </a>
+  </div>
+
+  <p class="hmicro">⏱ Only 4–5 minutes &nbsp;·&nbsp; 🔒 100% confidential &nbsp;·&nbsp; 🙏 No forced sections<br>📲 We'll inform you at launch via <strong>WhatsApp, Email & Instagram</strong></p>
+
+  <div class="notify">
+    <p>Get notified the moment we launch — <strong>drop your details below 👇</strong></p>
+    <div class="nrow">
+      <input type="email" class="ni" id="ne" placeholder="📧 Email address">
+      <input type="tel"   class="ni" id="nw" placeholder="📱 WhatsApp number">
+      <button class="nb" onclick="nmMe(event)">Notify Me 🔔</button>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="ti">🏛️<span>Covers <strong>Central, State &amp; Private Universities</strong></span></div>
+  <div class="ti">🎓<span><strong>Colleges, Institutes &amp; Deemed Universities</strong> — all UGC regulated</span></div>
+  <div class="ti">📝<span><strong>CUET, JEE, NEET, CAT, GATE</strong> & more</span></div>
+  <div class="ti">💬<span><strong>Chat · Call · Session</strong> — 1st chat FREE</span></div>
+  <div class="ti">🤝<span>Expert = <strong>Student or Alumni of that institution</strong></span></div>
+  <div class="ti">🇮🇳<span>Built with <strong>passion for India</strong></span></div>
+</div>
+
+<!-- ═══════════════ FORM ═══════════════ -->
+<section id="fs">
+  <div class="fi">
+    <div class="fipill">Feedback Survey</div>
+    <h2>Help Us Build the Right App</h2>
+    <p>No pressure. Share what you genuinely feel — every answer helps us build something that actually works.</p>
+    <div class="eedef">
+      <span class="eeico">💡</span>
+      <p><strong>What does "Expert" mean on this app?</strong><br>An expert is someone who is <strong>currently studying in a university</strong> (any year — UG, PG, or PhD), OR is an <strong>alumnus / alumna who graduated from that university</strong>. They guide students from their own real, lived experience — not from books or the internet.</p>
+    </div>
+  </div>
+
+  <div class="rsw">
+    <button class="rb on" id="btn-student" onclick="sw('student')">🎓 I am a Student</button>
+    <button class="rb"    id="btn-expert"  onclick="sw('expert')">⭐ I am a Senior / Alumni</button>
+  </div>
+
+  <form id="mf" name="feedback" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onsubmit="doSub(event)">
+    <input type="hidden" name="form-name" value="feedback">
+    <input type="hidden" name="role" id="rf" value="student">
+    <p style="display:none"><input name="bot-field"></p>
+
+    <!-- S1 About You -->
+    <div class="sec">
+      <div class="sl"><span class="sn">1</span> About You</div>
+      <div class="tc">
+        <div class="field"><label>Your Name <span class="req">*</span></label><input type="text" name="name" placeholder="Your full name" required></div>
+        <div class="field"><label>Email Address <span class="req">*</span></label><input type="email" name="email" placeholder="your@email.com" required></div>
+      </div>
+      <div class="tc">
+        <div class="field"><label>WhatsApp Number <span class="req">*</span><span class="hint">We'll notify you personally at launch</span></label><input type="tel" name="whatsapp" placeholder="+91 98765 43210" required></div>
+        <div class="field"><label>State</label>
+          <select name="state">
+            <option value="" disabled selected>Select your state</option>
+            <option>Uttar Pradesh</option><option>Delhi / NCR</option><option>Bihar</option><option>Rajasthan</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>West Bengal</option><option>Gujarat</option><option>Karnataka</option><option>Tamil Nadu</option><option>Andhra Pradesh</option><option>Telangana</option><option>Haryana</option><option>Punjab</option><option>Jharkhand</option><option>Odisha</option><option>Uttarakhand</option><option>Chhattisgarh</option><option>Assam</option><option>Kerala</option><option>Himachal Pradesh</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="thc">
+        <div class="field"><label>Gender</label><select name="gender"><option value="" disabled selected>Select</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Prefer not to say</option></select></div>
+        <div class="field"><label>Age Range</label><select name="age"><option value="" disabled selected>Select</option><option>Under 17</option><option>17–19</option><option>20–22</option><option>23–25</option><option>26–30</option><option>30+</option></select></div>
+        <div class="field"><label>City Type</label><select name="city-type"><option value="" disabled selected>Select</option><option>Metro (Delhi, Mumbai etc.)</option><option>Tier 2 (Lucknow, Patna etc.)</option><option>Tier 3 / Small city</option><option>Town / Village</option></select></div>
+      </div>
+
+      <!-- LANGUAGE — multi-select pills -->
+      <div class="field">
+        <label>Language(s) you prefer for guidance <span class="hint">Select as many as you like — multiple is fine! 😊</span></label>
+        <div class="lgrid">
+          <label class="ltag"><input type="checkbox" name="lang" value="English" onchange="lt(this)"><span class="ldot"></span>🇬🇧 English</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Hindi" onchange="lt(this)"><span class="ldot"></span>🇮🇳 हिन्दी (Hindi)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Hinglish" onchange="lt(this)"><span class="ldot"></span>🤙 हिंग्लिश</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Marathi" onchange="lt(this)"><span class="ldot"></span>🟠 मराठी (Marathi)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Bengali" onchange="lt(this)"><span class="ldot"></span>🐟 বাংলা (Bengali)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Punjabi" onchange="lt(this)"><span class="ldot"></span>🌾 ਪੰਜਾਬੀ (Punjabi)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Tamil" onchange="lt(this)"><span class="ldot"></span>🌴 தமிழ் (Tamil)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Telugu" onchange="lt(this)"><span class="ldot"></span>🎭 తెలుగు (Telugu)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Malayalam" onchange="lt(this)"><span class="ldot"></span>🌊 മലയാളം (Malayalam)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Kannada" onchange="lt(this)"><span class="ldot"></span>🏰 ಕನ್ನಡ (Kannada)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Urdu" onchange="lt(this)"><span class="ldot"></span>📖 اردو (Urdu)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Gujarati" onchange="lt(this)"><span class="ldot"></span>💎 ગુજરાતી (Gujarati)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Odia" onchange="lt(this)"><span class="ldot"></span>🛕 ओड़िया (Odia)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Assamese" onchange="lt(this)"><span class="ldot"></span>🍵 অসমীয়া (Assamese)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Maithili" onchange="lt(this)"><span class="ldot"></span>🪷 मैथिली (Maithili)</label>
+          <label class="ltag"><input type="checkbox" name="lang" value="Bhojpuri" onchange="lt(this)"><span class="ldot"></span>🎵 भोजपुरी (Bhojpuri)</label>
+        </div>
+        <div class="ob" style="margin-top:10px">
+          <div class="ol">✏️ My language is not listed — write here</div>
+          <textarea name="lang-other" style="min-height:50px" placeholder="e.g. Rajasthani, Chhattisgarhi, Konkani, Sindhi, Nepali, Manipuri, Santhali..."></textarea>
+        </div>
+      </div>
+
+      <div class="tc">
+        <div class="field"><label>Phone You Use</label>
+          <div class="opts">
+            <div class="opt" onclick="pk(this,'dev')"><input type="radio" name="dev"><div class="dot"></div><div class="otx">Android</div></div>
+            <div class="opt" onclick="pk(this,'dev')"><input type="radio" name="dev"><div class="dot"></div><div class="otx">iPhone (iOS)</div></div>
+            <div class="opt" onclick="pk(this,'dev')"><input type="radio" name="dev"><div class="dot"></div><div class="otx">Both at times</div></div>
+            <div class="opt" onclick="pk(this,'dev')"><input type="radio" name="dev"><div class="dot"></div><div class="otx">Mainly laptop</div></div>
+          </div>
+        </div>
+        <div class="field"><label>Internet Quality</label>
+          <div class="opts">
+            <div class="opt" onclick="pk(this,'net')"><input type="radio" name="net"><div class="dot"></div><div class="otx">Good 4G / 5G always</div></div>
+            <div class="opt" onclick="pk(this,'net')"><input type="radio" name="net"><div class="dot"></div><div class="otx">Usually okay, sometimes slow</div></div>
+            <div class="opt" onclick="pk(this,'net')"><input type="radio" name="net"><div class="dot"></div><div class="otx">Often poor (rural/town)</div></div>
+            <div class="opt" onclick="pk(this,'net')"><input type="radio" name="net"><div class="dot"></div><div class="otx">WiFi mostly</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ STUDENT PANEL ══════ -->
+    <div class="rpanel on" id="panel-student">
+
+      <div class="sec">
+        <div class="sl"><span class="sn">2</span> Your Admission Journey</div>
+
+        <div class="field">
+          <label>Which exam(s) are you / were you preparing for? <span class="req">*</span><span class="hint">Select all that apply</span></label>
+          <div class="etw">
+            <div class="etag" onclick="tg(this)">CUET UG</div><div class="etag" onclick="tg(this)">CUET PG</div><div class="etag" onclick="tg(this)">JEE Main</div><div class="etag" onclick="tg(this)">JEE Advanced</div><div class="etag" onclick="tg(this)">NEET</div><div class="etag" onclick="tg(this)">CAT</div><div class="etag" onclick="tg(this)">GATE</div><div class="etag" onclick="tg(this)">UGC NET</div><div class="etag" onclick="tg(this)">CLAT</div><div class="etag" onclick="tg(this)">IPMAT</div><div class="etag" onclick="tg(this)">NDA</div><div class="etag" onclick="tg(this)">NIFT / NID</div><div class="etag" onclick="tg(this)">State CET</div><div class="etag" onclick="tg(this)">UPSC</div>
+          </div>
+          <div class="field" style="margin-top:10px;margin-bottom:0"><input type="text" name="s-exam-oth" placeholder="✏️ Other exam — write here"></div>
+        </div>
+
+        <div class="field">
+          <label>Category <span class="hint">Helps us build accurate cut-off tracking for your category</span></label>
+          <div class="opts">
+            <div class="opt" onclick="pk(this,'s-cat')"><input type="radio" name="s-cat"><div class="dot"></div><div class="otx">General / Unreserved</div></div>
+            <div class="opt" onclick="pk(this,'s-cat')"><input type="radio" name="s-cat"><div class="dot"></div><div class="otx">OBC (NCL)</div></div>
+            <div class="opt" onclick="pk(this,'s-cat')"><input type="radio" name="s-cat"><div class="dot"></div><div class="otx">SC</div></div>
+            <div class="opt" onclick="pk(this,'s-cat')"><input type="radio" name="s-cat"><div class="dot"></div><div class="otx">ST</div></div>
+            <div class="opt" onclick="pk(this,'s-cat')"><input type="radio" name="s-cat"><div class="dot"></div><div class="otx">EWS</div></div>
+            <div class="opt" onclick="pk(this,'s-cat')"><input type="radio" name="s-cat"><div class="dot"></div><div class="otx">Prefer not to say</div></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>How stressed were you during the admission process? <span class="req">*</span></label>
+          <div class="opts one">
+            <div class="opt" onclick="pk(this,'s-str')"><input type="radio" name="s-str"><div class="dot"></div><div class="otx">Very stressed — completely lost, had nobody to properly guide me</div></div>
+            <div class="opt" onclick="pk(this,'s-str')"><input type="radio" name="s-str"><div class="dot"></div><div class="otx">Somewhat — I managed but it was confusing and exhausting</div></div>
+            <div class="opt" onclick="pk(this,'s-str')"><input type="radio" name="s-str"><div class="dot"></div><div class="otx">Not really — I had good support from family or seniors</div></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>What were your BIGGEST problems? <span class="hint">Select all that apply</span></label>
+          <div class="opts">
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">Exam strategy & paper pattern</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">Understanding cut-offs for my category</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">Getting accurate university info</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">Choosing the right course / stream</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">Fees, hostel & campus life costs</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">Filling admission forms correctly</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">No personal mentor to guide me</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">Scholarship / reservation info</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">Too much wrong / outdated info online</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-prb"><div class="dot sq"></div><div class="otx">Coaching was too expensive</div></div>
+          </div>
+          <div class="ob">
+            <div class="ol">✏️ Other problem, or explain your biggest one in your own words</div>
+            <textarea name="s-prb-det" placeholder="Tell us in detail — the more honest you are, the better we can build for you..."></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Where did you go to find answers? <span class="hint">Select all that apply</span></label>
+          <div class="opts">
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-src"><div class="dot sq"></div><div class="otx">YouTube videos</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-src"><div class="dot sq"></div><div class="otx">Telegram / WhatsApp groups</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-src"><div class="dot sq"></div><div class="otx">Google / official websites</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-src"><div class="dot sq"></div><div class="otx">Friends, seniors, family</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-src"><div class="dot sq"></div><div class="otx">Paid coaching / counselling</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-src"><div class="dot sq"></div><div class="otx">Instagram / Facebook groups</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-src"><div class="dot sq"></div><div class="otx">Reddit / Quora</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-src"><div class="dot sq"></div><div class="otx">Couldn't find a satisfying answer anywhere</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRIDGE -->
+      <div class="bridge">
+        <div class="bg"></div>
+        <div class="btag">💡 One conversation can change your life</div>
+        <h3>You don't have to figure<br>this out alone.<br><span>That's what we're building.</span></h3>
+        <p>Imagine messaging a student currently studying in the exact university you're targeting — someone who cracked the same exam you're preparing for. Not a random video. Not a paid counsellor who was never there. A <strong style="color:#fbbf24">real person, real experience, real answers.</strong></p>
+        <div class="bm-grid">
+          <div class="bm"><div class="bmi">💬</div><h4>Text Chat</h4><p>Message an expert. Get real answers at your own pace.</p></div>
+          <div class="bm"><div class="bmi">📞</div><h4>Voice Call</h4><p>Talk live. Ask everything. Per minute or per session.</p></div>
+          <div class="bm"><div class="bmi">📅</div><h4>Book a Session</h4><p>15 min, 30 min or 1 hour — focused and powerful.</p></div>
+        </div>
+        <p class="bnote">🎁 Your first chat is always <strong style="color:#fbbf24">FREE</strong> — no forced payments. Pay only when you want more.</p>
+      </div>
+
+      <!-- S3: Pricing -->
+      <div class="sec">
+        <div class="sl"><span class="sn">3</span> What Can You Afford to Pay an Expert?</div>
+
+        <div class="field">
+          <label>For Text Chat — which price feels right?<span class="hint">Experts set their own price — these ranges help us understand what's fair for students</span></label>
+          <div class="pcard">
+            <div class="ptit">💬 Text Chat <span class="ptag">Expert sets own price</span></div>
+            <div class="opts one" style="margin-bottom:10px">
+              <div class="opt" onclick="pk(this,'s-txt')"><input type="radio" name="s-txt"><div class="dot"></div><div class="otx">₹0–₹10 per message / short reply<div class="osu">Pay only for what you ask</div></div></div>
+              <div class="opt" onclick="pk(this,'s-txt')"><input type="radio" name="s-txt"><div class="dot"></div><div class="otx">₹10–₹20 per full conversation<div class="osu">One topic, unlimited messages in that chat</div></div></div>
+              <div class="opt" onclick="pk(this,'s-txt')"><input type="radio" name="s-txt"><div class="dot"></div><div class="otx">₹20–₹30 per session<div class="osu">Detailed guidance on one subject</div></div></div>
+              <div class="opt" onclick="pk(this,'s-txt')"><input type="radio" name="s-txt"><div class="dot"></div><div class="otx">₹30–₹50 per session<div class="osu">For experienced / high-demand experts</div></div></div>
+              <div class="opt" onclick="pk(this,'s-txt')"><input type="radio" name="s-txt"><div class="dot"></div><div class="otx">I would only text chat if it's FREE</div></div>
+            </div>
+            <div class="ob" style="margin-top:0">
+              <div class="ol">✏️ Optional — any thoughts on text chat pricing?</div>
+              <textarea name="s-txt-note" style="min-height:55px" placeholder="e.g. 'I'd pay more for a verified IIT/DU expert', 'Character-limit per message would work better'..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Timed Session — what can you afford?</label>
+          <div class="pcard">
+            <div class="ptit">⏱️ Book a Session <span class="ptag g">Most Popular</span></div>
+            <div class="opts">
+              <div class="opt" onclick="pk(this,'s-ses')"><input type="radio" name="s-ses"><div class="dot"></div><div class="otx">15 min — ₹50–₹100</div></div>
+              <div class="opt" onclick="pk(this,'s-ses')"><input type="radio" name="s-ses"><div class="dot"></div><div class="otx">15 min — ₹100–₹150</div></div>
+              <div class="opt" onclick="pk(this,'s-ses')"><input type="radio" name="s-ses"><div class="dot"></div><div class="otx">30 min — ₹150–₹250</div></div>
+              <div class="opt" onclick="pk(this,'s-ses')"><input type="radio" name="s-ses"><div class="dot"></div><div class="otx">30 min — ₹250–₹400</div></div>
+              <div class="opt" onclick="pk(this,'s-ses')"><input type="radio" name="s-ses"><div class="dot"></div><div class="otx">1 hour — ₹400–₹700</div></div>
+              <div class="opt" onclick="pk(this,'s-ses')"><input type="radio" name="s-ses"><div class="dot"></div><div class="otx">I won't pay for sessions</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Voice Call — preferred pricing?</label>
+          <div class="pcard">
+            <div class="ptit">📞 Voice Call</div>
+            <div class="opts one">
+              <div class="opt" onclick="pk(this,'s-cal')"><input type="radio" name="s-cal"><div class="dot"></div><div class="otx">₹5–₹10 per minute — pay only for time used</div></div>
+              <div class="opt" onclick="pk(this,'s-cal')"><input type="radio" name="s-cal"><div class="dot"></div><div class="otx">Fixed slot price only — same as session booking</div></div>
+              <div class="opt" onclick="pk(this,'s-cal')"><input type="radio" name="s-cal"><div class="dot"></div><div class="otx">I won't use voice calls</div></div>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="field">
+          <label>First chat always FREE — after that you pay. Does this work for you?</label>
+          <div class="opts one">
+            <div class="opt" onclick="pk(this,'s-mod')"><input type="radio" name="s-mod"><div class="dot"></div><div class="otx">Yes — fair, I'd definitely try it</div></div>
+            <div class="opt" onclick="pk(this,'s-mod')"><input type="radio" name="s-mod"><div class="dot"></div><div class="otx">Depends on how affordable the prices are</div></div>
+            <div class="opt" onclick="pk(this,'s-mod')"><input type="radio" name="s-mod"><div class="dot"></div><div class="otx">I'd prefer a monthly subscription pack instead</div></div>
+            <div class="opt" onclick="pk(this,'s-mod')"><input type="radio" name="s-mod"><div class="dot"></div><div class="otx">I'd only use it if it remains completely free</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S4: TRUST -->
+      <div class="sec tq">
+        <div class="sl"><span class="sn">4</span> What Would Make You TRUST an Expert Before Booking?</div>
+        <div class="field">
+          <label>Which signals would make you confident to pay for a session? <span class="hint">Select all that apply — this shapes how we design expert profiles</span></label>
+          <div class="opts">
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">Verified university ID proof</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">Star ratings & reviews from past students</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">Number of students they've already helped</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">Sample answers visible on their profile</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">Their actual exam score on profile</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">App badge "Top Expert" / "100+ sessions"</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">Video intro from expert on their profile</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">Response time shown (replies within 2 hrs)</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">Refund guarantee if not satisfied</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-tr"><div class="dot sq"></div><div class="otx">Expert is from my specific target university</div></div>
+          </div>
+          <div class="ob" style="margin-top:12px">
+            <div class="ol">✏️ Anything else that would make you trust and book?</div>
+            <textarea name="s-tr-more" placeholder="e.g. 'If they speak Hindi I'd feel more comfortable', 'A 2-min trial call before paying', 'LinkedIn profile link'..."></textarea>
+          </div>
+        </div>
+        <div class="field">
+          <label>Expert language preference?</label>
+          <div class="opts">
+            <div class="opt" onclick="pk(this,'s-elg')"><input type="radio" name="s-elg"><div class="dot"></div><div class="otx">Same regional language preferred</div></div>
+            <div class="opt" onclick="pk(this,'s-elg')"><input type="radio" name="s-elg"><div class="dot"></div><div class="otx">Hindi or English is fine</div></div>
+            <div class="opt" onclick="pk(this,'s-elg')"><input type="radio" name="s-elg"><div class="dot"></div><div class="otx">Language doesn't matter — knowledge does</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S5: App Feedback -->
+      <div class="sec">
+        <div class="sl"><span class="sn">5</span> App Feedback</div>
+        <div class="field">
+          <label>How useful would this app be for a student like you? <span class="req">*</span></label>
+          <div class="sw"><span class="se">Not useful</span><div class="sbs"><button type="button" class="sb" onclick="sc('su',1,this)">1</button><button type="button" class="sb" onclick="sc('su',2,this)">2</button><button type="button" class="sb" onclick="sc('su',3,this)">3</button><button type="button" class="sb" onclick="sc('su',4,this)">4</button><button type="button" class="sb" onclick="sc('su',5,this)">5</button></div><span class="se r">Extremely useful</span></div>
+        </div>
+        <div class="field">
+          <label>Features you'd actually use most <span class="hint">Pick up to 3 — be honest</span></label>
+          <div class="opts">
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-ft"><div class="dot sq"></div><div class="otx">Text chat with a verified senior</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-ft"><div class="dot sq"></div><div class="otx">Book a 15 / 30 min session</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-ft"><div class="dot sq"></div><div class="otx">Live voice call with an expert</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-ft"><div class="dot sq"></div><div class="otx">Real-time cut-off tracker</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-ft"><div class="dot sq"></div><div class="otx">Exam prep resources & study material</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-ft"><div class="dot sq"></div><div class="otx">Honest university reviews</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-ft"><div class="dot sq"></div><div class="otx">Free community Q&A forum</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="s-ft"><div class="dot sq"></div><div class="otx">Scholarship & reservation guide</div></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Would you recommend this app to friends? <span class="req">*</span></label>
+          <div class="sw"><span class="se">Never</span><div class="sbs"><button type="button" class="sb" onclick="sc('snps',1,this)">1</button><button type="button" class="sb" onclick="sc('snps',2,this)">2</button><button type="button" class="sb" onclick="sc('snps',3,this)">3</button><button type="button" class="sb" onclick="sc('snps',4,this)">4</button><button type="button" class="sb" onclick="sc('snps',5,this)">5</button></div><span class="se r">Absolutely yes</span></div>
+        </div>
+        <div class="ob"><div class="ol">✏️ Feature ideas, concerns, or suggestions?</div><textarea name="s-ideas" placeholder="Nothing is too small. What would make you open this app instead of watching another YouTube video?"></textarea></div>
+      </div>
+
+      <div class="stune">
+        <div class="stglow"></div>
+        <h3>🚀 Want Early Access When We Launch?</h3>
+        <p>App is coming very soon. <strong style="color:#fbbf24">App name revealing soon</strong> — keep your passion alive! We'll personally reach out on launch day. 💪</p>
+        <div class="stchs"><div class="stch">📱 WhatsApp</div><div class="stch">📧 Email</div><div class="stch">📸 Instagram</div></div>
+        <p style="font-size:13px;color:rgba(255,255,255,.5);position:relative;">Your contact is already saved above ✅ You're on the early access list!</p>
+      </div>
+
+      <div class="qbox"><div class="field" style="margin-bottom:0"><label>💬 Have a question for us? Write here — we'll personally get back to you</label><textarea name="s-query" placeholder="Any doubt, question, suggestion, or just a message for the team — we read every single one..."></textarea></div></div>
+
+    </div><!-- /student -->
+
+    <!-- ══════ EXPERT PANEL ══════ -->
+    <div class="rpanel ea" id="panel-expert">
+
+      <div class="sec">
+        <div class="sl"><span class="sn">2</span> Your Academic Background</div>
+
+        <div style="background:var(--vi-bg);border:1.5px solid var(--vi-bd);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;color:#4c1d95;line-height:1.6;">
+          <strong>✨ Quick reminder:</strong> You qualify as an expert if you are <strong>currently studying in any university</strong> (UG, PG, or PhD), OR if you are an <strong>alumnus/alumna</strong> who graduated from a university. Your real lived experience is your expertise.
+        </div>
+
+        <div class="field">
+          <label>Your current status <span class="req">*</span></label>
+          <div class="opts one">
+            <div class="opt" onclick="pk(this,'e-st')"><input type="radio" name="e-st"><div class="dot"></div><div class="otx">Currently studying — Undergraduate (UG)</div></div>
+            <div class="opt" onclick="pk(this,'e-st')"><input type="radio" name="e-st"><div class="dot"></div><div class="otx">Currently studying — Postgraduate (PG / MA / MSc / MBA)</div></div>
+            <div class="opt" onclick="pk(this,'e-st')"><input type="radio" name="e-st"><div class="dot"></div><div class="otx">Currently studying — PhD / Research Scholar / MPhil</div></div>
+            <div class="opt" onclick="pk(this,'e-st')"><input type="radio" name="e-st"><div class="dot"></div><div class="otx">Alumni — graduated recently (within 3 years)</div></div>
+            <div class="opt" onclick="pk(this,'e-st')"><input type="radio" name="e-st"><div class="dot"></div><div class="otx">Alumni — graduated 3+ years ago</div></div>
+          </div>
+        </div>
+
+        <div class="tc">
+          <div class="field"><label>University / College <span class="req">*</span></label><input type="text" name="e-univ" placeholder="e.g. Delhi University, JNU, BHU, IIT Delhi, AIIMS..."></div>
+          <div class="field"><label>Course / Department <span class="req">*</span></label><input type="text" name="e-course" placeholder="e.g. B.Sc Physics, B.A. History, M.Tech CSE, PhD..."></div>
+        </div>
+        <div class="tc">
+          <div class="field"><label>Academic Session — when you joined <span class="req">*</span></label>
+            <select name="e-sess" required><option value="" disabled selected>Select year</option><option>2025–26</option><option>2024–25</option><option>2023–24</option><option>2022–23</option><option>2021–22</option><option>2020–21</option><option>2019–20</option><option>2018–19</option><option>Before 2018</option></select>
+          </div>
+          <div class="field"><label>Current Year / Status</label>
+            <select name="e-yr"><option value="" disabled selected>Select</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>Final Year</option><option>PG Year 1</option><option>PG Year 2</option><option>PhD Year 1</option><option>PhD Year 2</option><option>PhD Year 3+</option><option>Graduated — working</option><option>Graduated — higher studies</option></select>
+          </div>
+        </div>
+        <div class="field"><label>Specific colleges / campuses you can best advise on <span class="hint">Be specific — students filter experts by this</span></label><input type="text" name="e-camps" placeholder="e.g. DU North Campus, Miranda House, ARSD, JNU, BHU Main, IIT Bombay..."></div>
+        <div class="field">
+          <label>Students informally guided through admission so far?</label>
+          <div class="opts">
+            <div class="opt" onclick="pk(this,'e-ct')"><input type="radio" name="e-ct"><div class="dot"></div><div class="otx">None yet — ready to start</div></div>
+            <div class="opt" onclick="pk(this,'e-ct')"><input type="radio" name="e-ct"><div class="dot"></div><div class="otx">1–5 students</div></div>
+            <div class="opt" onclick="pk(this,'e-ct')"><input type="radio" name="e-ct"><div class="dot"></div><div class="otx">5–20 students</div></div>
+            <div class="opt" onclick="pk(this,'e-ct')"><input type="radio" name="e-ct"><div class="dot"></div><div class="otx">20+ students</div></div>
+          </div>
+        </div>
+        <div class="ob"><div class="ol">✏️ Tell us about a student you helped — what problem did you solve?</div><textarea name="e-story" placeholder="e.g. 'A student from Patna didn't understand DU CSAS preference locking. I guided them step-by-step and they got into Miranda House...'"></textarea></div>
+      </div>
+
+      <div class="sec">
+        <div class="sl"><span class="sn">3</span> Your Expertise</div>
+        <div class="field">
+          <label>Which exams can you guide students on? <span class="hint">These appear as tags on your expert profile card</span></label>
+          <div class="etw">
+            <div class="etag" onclick="tg(this)">CUET UG</div><div class="etag" onclick="tg(this)">CUET PG</div><div class="etag" onclick="tg(this)">JEE Main</div><div class="etag" onclick="tg(this)">JEE Advanced</div><div class="etag" onclick="tg(this)">NEET</div><div class="etag" onclick="tg(this)">CAT</div><div class="etag" onclick="tg(this)">GATE</div><div class="etag" onclick="tg(this)">UGC NET</div><div class="etag" onclick="tg(this)">SET/SLET</div><div class="etag" onclick="tg(this)">CLAT</div><div class="etag" onclick="tg(this)">NDA</div><div class="etag" onclick="tg(this)">UPSC CSE</div><div class="etag" onclick="tg(this)">IPMAT</div><div class="etag" onclick="tg(this)">NIFT/NID</div><div class="etag" onclick="tg(this)">State CET</div>
+          </div>
+          <div class="field" style="margin-top:10px;margin-bottom:0"><input type="text" name="e-exam-oth" placeholder="✏️ Other exam — write here (e.g. TISSNET, IIFT, XAT, SNAP, CUET-PhD...)"></div>
+        </div>
+        <div class="field">
+          <label>Topics you're most confident advising on</label>
+          <div class="opts">
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-top"><div class="dot sq"></div><div class="otx">Exam strategy & paper pattern</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-top"><div class="dot sq"></div><div class="otx">Cut-offs & merit list analysis</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-top"><div class="dot sq"></div><div class="otx">University life, hostel & campus culture</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-top"><div class="dot sq"></div><div class="otx">Scholarships & reservation categories</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-top"><div class="dot sq"></div><div class="otx">Course selection & career path</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-top"><div class="dot sq"></div><div class="otx">Admission form & CSAS process</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-top"><div class="dot sq"></div><div class="otx">Research / PhD / NET guidance</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-top"><div class="dot sq"></div><div class="otx">Placement, internship & career</div></div>
+          </div>
+        </div>
+        <div class="ob"><div class="ol">✏️ What specifically are you best at that students always ask you?</div><textarea name="e-best" placeholder="e.g. 'DU CSAS system and OBC cut-off prediction', 'GATE ECE — scored AIR 120', 'JNU entrance and SIS portal'..."></textarea></div>
+      </div>
+
+      <div class="sec">
+        <div class="sl"><span class="sn">4</span> Pricing — Your View as an Expert</div>
+        <div style="background:var(--leaf-bg);border:1px solid var(--leaf-bd);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;color:#14532d;line-height:1.6;">💡 <strong>How pricing works:</strong> You set your own price. Students see it before booking. You can offer text chat per message, per session (with or without character limit), calls per minute OR per fixed slot — completely your choice.</div>
+
+        <div class="field">
+          <label>For text chat — what would you likely set?</label>
+          <div class="pcard">
+            <div class="ptit">💬 Text Chat <span class="ptag g">You set own price</span></div>
+            <p style="font-size:12px;color:var(--mu);margin-bottom:12px;">Options: per message · per session · per session with character/message limit · mix — all up to you</p>
+            <div class="opts one">
+              <div class="opt" onclick="pk(this,'e-txt')"><input type="radio" name="e-txt"><div class="dot"></div><div class="otx">Free — build reputation first</div></div>
+              <div class="opt" onclick="pk(this,'e-txt')"><input type="radio" name="e-txt"><div class="dot"></div><div class="otx">₹5–₹20 per message or short exchange</div></div>
+              <div class="opt" onclick="pk(this,'e-txt')"><input type="radio" name="e-txt"><div class="dot"></div><div class="otx">₹20–₹50 per full conversation session</div></div>
+              <div class="opt" onclick="pk(this,'e-txt')"><input type="radio" name="e-txt"><div class="dot"></div><div class="otx">₹50–₹100 per session (experienced expert)</div></div>
+              <div class="opt" onclick="pk(this,'e-txt')"><input type="radio" name="e-txt"><div class="dot"></div><div class="otx">I won't offer text chat</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>For timed sessions?</label>
+          <div class="pcard">
+            <div class="ptit">⏱️ Timed Session</div>
+            <div class="opts">
+              <div class="opt" onclick="pk(this,'e-ses')"><input type="radio" name="e-ses"><div class="dot"></div><div class="otx">15 min — ₹30–₹80</div></div>
+              <div class="opt" onclick="pk(this,'e-ses')"><input type="radio" name="e-ses"><div class="dot"></div><div class="otx">15 min — ₹80–₹150</div></div>
+              <div class="opt" onclick="pk(this,'e-ses')"><input type="radio" name="e-ses"><div class="dot"></div><div class="otx">30 min — ₹150–₹300</div></div>
+              <div class="opt" onclick="pk(this,'e-ses')"><input type="radio" name="e-ses"><div class="dot"></div><div class="otx">30 min — ₹300–₹500</div></div>
+              <div class="opt" onclick="pk(this,'e-ses')"><input type="radio" name="e-ses"><div class="dot"></div><div class="otx">1 hour — ₹500–₹1000</div></div>
+              <div class="opt" onclick="pk(this,'e-ses')"><input type="radio" name="e-ses"><div class="dot"></div><div class="otx">I won't offer sessions</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>For voice call — what would you offer?</label>
+          <div class="pcard">
+            <div class="ptit">📞 Call Pricing</div>
+            <div class="opts one">
+              <div class="opt" onclick="pk(this,'e-cal')"><input type="radio" name="e-cal"><div class="dot"></div><div class="otx">₹3–₹8 per minute</div></div>
+              <div class="opt" onclick="pk(this,'e-cal')"><input type="radio" name="e-cal"><div class="dot"></div><div class="otx">₹8–₹15 per minute</div></div>
+              <div class="opt" onclick="pk(this,'e-cal')"><input type="radio" name="e-cal"><div class="dot"></div><div class="otx">Fixed slot price only — no per-minute</div></div>
+              <div class="opt" onclick="pk(this,'e-cal')"><input type="radio" name="e-cal"><div class="dot"></div><div class="otx">I won't offer calls</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Is the "first chat free" model fair to experts?</label>
+          <div class="opts one">
+            <div class="opt" onclick="pk(this,'e-fr')"><input type="radio" name="e-fr"><div class="dot"></div><div class="otx">Yes — reasonable to attract early students</div></div>
+            <div class="opt" onclick="pk(this,'e-fr')"><input type="radio" name="e-fr"><div class="dot"></div><div class="otx">Okay but limit it — 5 min or 3 messages only</div></div>
+            <div class="opt" onclick="pk(this,'e-fr')"><input type="radio" name="e-fr"><div class="dot"></div><div class="otx">No — all sessions should be paid from message 1</div></div>
+            <div class="opt" onclick="pk(this,'e-fr')"><input type="radio" name="e-fr"><div class="dot"></div><div class="otx">I don't mind — I'm in it for impact, not just money</div></div>
+          </div>
+        </div>
+        <div class="ob"><div class="ol">✏️ Any thoughts on how experts should earn on this platform?</div><textarea name="e-earn" placeholder="e.g. 'App should take max 20% cut', 'Instant UPI payout matters', 'Peak season pricing allowed (March–July)'..."></textarea></div>
+      </div>
+
+      <div class="sec">
+        <div class="sl"><span class="sn">5</span> App Feedback — From an Expert's View</div>
+        <div class="field">
+          <label>Why do you want to join as an expert?</label>
+          <div class="opts">
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-why"><div class="dot sq"></div><div class="otx">Earn meaningful income as a student</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-why"><div class="dot sq"></div><div class="otx">Give back — help juniors the way I wasn't</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-why"><div class="dot sq"></div><div class="otx">Build my personal brand and visibility</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-why"><div class="dot sq"></div><div class="otx">Add mentoring experience to my resume</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-why"><div class="dot sq"></div><div class="otx">I genuinely love teaching and explaining</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-why"><div class="dot sq"></div><div class="otx">Improve communication skills</div></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Concerns about joining? <span class="hint">Be honest — helps us build the right safeguards</span></label>
+          <div class="opts one">
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-con"><div class="dot sq"></div><div class="otx">Fake / bad-faith students wasting my time</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-con"><div class="dot sq"></div><div class="otx">Will I actually receive my earnings reliably?</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-con"><div class="dot sq"></div><div class="otx">Balancing this with my own studies</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-con"><div class="dot sq"></div><div class="otx">Fear of being blamed if advice turns out wrong</div></div>
+            <div class="opt" onclick="ck(this)"><input type="checkbox" name="e-con"><div class="dot sq"></div><div class="otx">No concerns — I'm ready to join right now!</div></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>How likely are you to sign up as an expert at launch? <span class="req">*</span></label>
+          <div class="sw"><span class="se">Not at all</span><div class="sbs"><button type="button" class="sb" onclick="sc('esig',1,this)">1</button><button type="button" class="sb" onclick="sc('esig',2,this)">2</button><button type="button" class="sb" onclick="sc('esig',3,this)">3</button><button type="button" class="sb" onclick="sc('esig',4,this)">4</button><button type="button" class="sb" onclick="sc('esig',5,this)">5</button></div><span class="se r">Definitely signing up</span></div>
+        </div>
+        <div class="ob"><div class="ol">✏️ What would make this platform the best for experts like you?</div><textarea name="e-sug" placeholder="Features, earnings, safety, what would make you actively recommend this to your fellow students..."></textarea></div>
+      </div>
+
+      <div class="stune">
+        <div class="stglow"></div>
+        <h3>⭐ Expert Early Access — You're First in Line</h3>
+        <p>Be among the first experts. We'll personally onboard you and get you your first student bookings. <strong style="color:#fbbf24">App name revealing soon — keep your passion alive! 🔥</strong></p>
+        <div class="stchs"><div class="stch">📱 WhatsApp</div><div class="stch">📸 Instagram</div><div class="stch">📧 Email</div></div>
+        <p style="font-size:13px;color:rgba(255,255,255,.5);position:relative;">Your contact is already saved ✅ We'll personally DM you when we're ready to onboard! 🚀</p>
+      </div>
+
+      <div class="field"><label>Instagram handle <span class="hint">So we can follow you and connect when onboarding experts</span></label><input type="text" name="e-insta" placeholder="@yourinstagram"></div>
+
+      <div class="qbox"><div class="field" style="margin-bottom:0"><label>💬 Any question for us? Write here — we'll personally connect with you</label><textarea name="e-query" placeholder="Anything — how does the app work, how payments happen, what verification looks like, how you can start..."></textarea></div></div>
+
+    </div><!-- /expert -->
+
+    <!-- FINAL -->
+    <div class="fw" style="margin-top:36px">
+      <div class="sl"><span class="sn" style="background:var(--mu)">✦</span> Final — Open Feedback for Everyone</div>
+      <div class="field"><label>What's the ONE thing that would make you choose this app over YouTube / Google / Telegram?</label><textarea name="f-one" placeholder="Your most honest answer helps us build the right thing..."></textarea></div>
+      <div class="field"><label>Any concern or red flag that could stop you from using / joining?</label><textarea name="f-flag" placeholder="We'd rather hear the hard stuff now. Nothing upsets us — it all helps us build better."></textarea></div>
+      <div class="field" style="margin-bottom:0"><label>Any other idea, suggestion, or message for us?</label><textarea name="f-idea" placeholder="App name ideas, feature suggestions, anything on your mind — we read every single response..."></textarea></div>
+    </div>
+
+    <div style="text-align:center">
+      <button type="submit" class="subbtn">Submit My Feedback <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="fnote">🔒 100% confidential · Used only to build a better app for you · Thank you 🙏</p>
+    </div>
+  </form>
+
+  <div class="sucmsg" id="sm">
+    <div class="suico"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M6 16l7 7L26 9" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Thank you! 😊🎉</h2>
+    <p>Your feedback is saved. You're now part of building something that will help lakhs of Indian students.<br><br><strong>📲 We'll reach out on WhatsApp & Email at launch. App name coming very soon — keep your passion alive! 💪🔥</strong></p>
+  </div>
+</section>
+
+<script>
+// Particles
+(function(){
+  const c=document.getElementById('pts');
+  const cl=['rgba(245,158,11,.32)','rgba(251,191,36,.28)','rgba(14,165,233,.18)','rgba(34,197,94,.18)','rgba(139,92,246,.13)'];
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');p.className='pt';
+    const s=Math.random()*9+4;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;background:${cl[Math.floor(Math.random()*cl.length)]};animation-duration:${Math.random()*18+12}s;animation-delay:${Math.random()*16}s;`;
+    c.appendChild(p);
+  }
+})();
+
+// Scroll progress
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('pb').style.width=(window.scrollY/h*100)+'%';
+});
+
+// Role switch
+function sw(r){
+  document.getElementById('rf').value=r;
+  document.querySelectorAll('.rb').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.rpanel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('btn-'+r).classList.add('on');
+  document.getElementById('panel-'+r).classList.add('on');
+}
+function goF(r){setTimeout(()=>sw(r),220);}
+
+// Radio
+function pk(el,n){
+  document.querySelectorAll('[name="'+n+'"]').forEach(i=>i.closest('.opt').classList.remove('sel'));
+  el.classList.add('sel');el.querySelector('input').checked=true;
+}
+// Checkbox
+function ck(el){el.classList.toggle('sel');el.querySelector('input').checked=el.classList.contains('sel');}
+// Language labels
+function lt(inp){inp.closest('.ltag').classList.toggle('sel',inp.checked);}
+// Exam tags
+function tg(el){el.classList.toggle('sel');}
+// Scale
+function sc(n,v,btn){btn.parentElement.querySelectorAll('.sb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+// Hero notify
+function nmMe(e){
+  const em=document.getElementById('ne').value,wa=document.getElementById('nw').value;
+  if(!em&&!wa){alert('Please enter at least email or WhatsApp!');return;}
+  const b=e.currentTarget;b.textContent="✅ You're on the list!";b.style.background='#16a34a';b.disabled=true;
+}
+// Submit
+function doSub(e){
+  e.preventDefault();
+  document.getElementById('mf').style.display='none';
+  const s=document.getElementById('sm');s.style.display='block';s.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
